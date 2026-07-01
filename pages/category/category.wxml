@@ -1,0 +1,55 @@
+<view class="category-page">
+  <!-- Left Sidebar -->
+  <view class="category-sidebar">
+    <scroll-view scroll-y>
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="sidebar-item {{currentIndex === index ? 'active' : ''}}"
+        data-index="{{index}}"
+        bindtap="onCategoryTap"
+      >
+        <text>{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- Right Content -->
+  <view class="category-content">
+    <scroll-view scroll-y>
+      <!-- Subcategory Grid -->
+      <view class="subcategory-grid">
+        <view
+          class="subcategory-item"
+          wx:for="{{subcategories}}"
+          wx:key="*this"
+        >
+          <view class="subcategory-icon">
+            <text>{{categories[currentIndex].icon}}</text>
+          </view>
+          <text class="subcategory-name">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- Hot Recommendations -->
+      <view class="recommend-section">
+        <view class="recommend-title">热门推荐</view>
+        <view class="recommend-list">
+          <view
+            class="recommend-card"
+            wx:for="{{recommendProducts}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            bindtap="onProductTap"
+          >
+            <image src="{{item.image}}" mode="aspectFill" />
+            <view class="recommend-info">
+              <text class="recommend-name">{{item.name}}</text>
+              <text class="recommend-price"><text class="symbol">¥</text>{{item.price}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

@@ -1,0 +1,34 @@
+<!-- Status tabs -->
+<view class="tabs">
+  <view class="tab-item {{currentTab === 'available' ? 'active' : ''}}" bindtap="onTabTap" data-tab="available">可用</view>
+  <view class="tab-item {{currentTab === 'used' ? 'active' : ''}}" bindtap="onTabTap" data-tab="used">已使用</view>
+  <view class="tab-item {{currentTab === 'expired' ? 'active' : ''}}" bindtap="onTabTap" data-tab="expired">已过期</view>
+</view>
+
+<!-- Coupon list -->
+<block wx:if="{{coupons.length > 0}}">
+  <view wx:for="{{coupons}}" wx:key="id" class="coupon-card {{item.status}}">
+    <!-- Left: amount -->
+    <view class="coupon-left">
+      <text class="coupon-symbol">¥</text>
+      <text class="coupon-amount">{{item.amount}}</text>
+      <text class="coupon-condition">{{item.condition}}</text>
+    </view>
+    <!-- Right: info -->
+    <view class="coupon-right">
+      <view>
+        <text class="coupon-scope">{{item.scope}}</text>
+        <view class="coupon-expire">
+          <text>有效期至 {{item.expireDate}}</text>
+        </view>
+      </view>
+      <button wx:if="{{item.status === 'available'}}" class="coupon-use-btn" bindtap="onUseCoupon">立即使用</button>
+    </view>
+  </view>
+</block>
+
+<!-- Empty state -->
+<view wx:else class="empty-state">
+  <text class="empty-icon">🎫</text>
+  <text class="empty-text">暂无优惠券</text>
+</view>

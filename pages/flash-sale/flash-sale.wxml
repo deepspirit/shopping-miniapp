@@ -1,0 +1,49 @@
+<!-- Flash Sale Page -->
+<view class="page">
+  <!-- Time Slot Tabs -->
+  <view class="time-tabs">
+    <view class="time-tab {{currentSlot === index ? 'active' : ''}}"
+          wx:for="{{timeSlots}}"
+          wx:key="index"
+          data-index="{{index}}"
+          bindtap="onSlotTap">
+      <text>{{item.time}}</text>
+      <text style="font-size: 22rpx; margin-top: 4rpx; display: block;">{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- Countdown Section -->
+  <view class="countdown-section">
+    <text class="countdown-label">距结束</text>
+    <text class="countdown-box">{{countdown.hours}}</text>
+    <text class="countdown-colon">:</text>
+    <text class="countdown-box">{{countdown.minutes}}</text>
+    <text class="countdown-colon">:</text>
+    <text class="countdown-box">{{countdown.seconds}}</text>
+  </view>
+
+  <!-- Flash Sale Product List -->
+  <view class="flash-list">
+    <view class="flash-item"
+          wx:for="{{products}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onProductTap">
+      <image class="flash-image" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="flash-info">
+        <text class="flash-name">{{item.name}}</text>
+        <view class="flash-price-row">
+          <text style="color: var(--brand); font-size: 36rpx; font-weight: 700;">¥{{item.price}}</text>
+          <text style="font-size: 22rpx; color: var(--text-tertiary); text-decoration: line-through;">¥{{item.originalPrice}}</text>
+        </view>
+        <view class="flash-progress">
+          <view class="flash-progress-bar" style="width: {{item.progress}}%;"></view>
+        </view>
+        <view class="flash-stock-info">
+          <text style="color: var(--brand);">已抢{{item.progress}}%</text>
+          <text style="color: var(--text-tertiary);">剩余{{item.stock}}件</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

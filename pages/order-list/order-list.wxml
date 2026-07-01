@@ -1,0 +1,61 @@
+<view class="container">
+  <!-- Status Tabs -->
+  <scroll-view class="tabs-scroll" scroll-x enable-flex>
+    <view class="tabs">
+      <view
+        class="tab-item {{activeTab === item.key ? 'tab-active' : ''}}"
+        wx:for="{{tabs}}"
+        wx:key="key"
+        bindtap="onTabTap"
+        data-key="{{item.key}}"
+      >
+        <text class="tab-text">{{item.label}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- Order Cards -->
+  <view wx:if="{{filteredOrders.length > 0}}">
+    <view class="card order-card" wx:for="{{filteredOrders}}" wx:key="id">
+      <!-- Header -->
+      <view class="order-header">
+        <text class="order-no">{{item.id}}</text>
+        <text class="order-status {{item.status === 'pending_pay' ? 'status-pending' : item.status === 'pending_ship' ? 'status-shipping' : item.status === 'shipping' ? 'status-receive' : 'status-done'}}">{{item.statusText}}</text>
+      </view>
+
+      <!-- Product Items -->
+      <view class="order-products">
+        <view class="order-product-item" wx:for="{{item.items}}" wx:key="productId" wx:for-item="product">
+          <image class="order-product-img" src="{{product.image}}" mode="aspectFill"></image>
+          <view class="flex-1 order-product-info">
+            <text class="order-product-name ellipsis">{{product.name}}</text>
+            <text class="order-product-spec">{{product.spec}}</text>
+          </view>
+          <view class="order-product-right">
+            <text class="order-product-price price">¥{{product.price}}</text>
+            <text class="order-product-qty">x{{product.quantity}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- Footer -->
+      <view class="order-footer">
+        <view class="order-footer-left">
+          <text class="order-total-count">共{{item.totalCount}}件</text>
+          <text class="order-total-label">合计: </text>
+          <text class="order-total-price price">¥{{item.totalPrice}}</text>
+        </view>
+        <view class="order-footer-right">
+          <view class="btn-outline btn-sm" bindtap="onOrderDetail" data-id="{{item.id}}">查看详情</view>
+          <view class="btn-primary btn-sm" wx:if="{{item.status === 'shipping'}}" bindtap="onAction" data-id="{{item.id}}" data-action="confirm">确认收货</view>
+          <view class="btn-primary btn-sm" wx:if="{{item.status === 'pending_pay'}}" bindtap="onAction" data-id="{{item.id}}" data-action="pay">去支付</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Empty State -->
+  <view wx:if="{{filteredOrders.length === 0}}" class="empty-state">
+    <text class="empty-text">暂无订单</text>
+  </view>
+</view>

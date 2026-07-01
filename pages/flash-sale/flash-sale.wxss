@@ -1,0 +1,123 @@
+.time-tabs {
+  display: flex;
+  background-color: #fff;
+  padding: 0 24rpx;
+  border-bottom: 1rpx solid var(--border);
+}
+
+.time-tab {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: var(--text-tertiary);
+  position: relative;
+}
+
+.time-tab.active {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.time-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 4rpx;
+  background-color: var(--brand);
+  border-radius: 2rpx;
+}
+
+.countdown-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 24rpx;
+  background-color: var(--brand);
+  color: #fff;
+  gap: 8rpx;
+}
+
+.countdown-label {
+  font-size: 26rpx;
+}
+
+.countdown-box {
+  background-color: #333;
+  color: #fff;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+  min-width: 52rpx;
+  text-align: center;
+}
+
+.countdown-colon {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.flash-list {
+  padding: 16rpx 24rpx;
+}
+
+.flash-item {
+  display: flex;
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.flash-item .flash-image {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+}
+
+.flash-item .flash-info {
+  flex: 1;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.flash-item .flash-name {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.flash-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+}
+
+.flash-progress {
+  margin-top: 12rpx;
+  height: 16rpx;
+  background-color: #FFE0E0;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.flash-progress-bar {
+  height: 100%;
+  background: linear-gradient(to right, #E4393C, #FF6B6B);
+  border-radius: 8rpx;
+}
+
+.flash-stock-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8rpx;
+  font-size: 20rpx;
+}

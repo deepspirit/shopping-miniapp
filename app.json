@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/flash-sale/flash-sale",
+    "pages/cart/cart",
+    "pages/profile/profile",
+    "pages/category/category",
+    "pages/search/search",
+    "pages/product-detail/product-detail",
+    "pages/confirm-order/confirm-order",
+    "pages/payment/payment",
+    "pages/payment-result/payment-result",
+    "pages/order-list/order-list",
+    "pages/order-detail/order-detail",
+    "pages/address/address",
+    "pages/coupon/coupon",
+    "pages/favorite/favorite"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#E4393C",
+    "navigationBarTitleText": "购物",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#E4393C",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "static/icons/home.png",
+        "selectedIconPath": "static/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/flash-sale/flash-sale",
+        "text": "秒杀",
+        "iconPath": "static/icons/flash.png",
+        "selectedIconPath": "static/icons/flash-active.png"
+      },
+      {
+        "pagePath": "pages/cart/cart",
+        "text": "购物车",
+        "iconPath": "static/icons/cart.png",
+        "selectedIconPath": "static/icons/cart-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "static/icons/profile.png",
+        "selectedIconPath": "static/icons/profile-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

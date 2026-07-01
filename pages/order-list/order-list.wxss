@@ -1,0 +1,185 @@
+/* Tabs */
+.tabs-scroll {
+  width: 100%;
+  white-space: nowrap;
+  background-color: var(--bg-white);
+  border-bottom: 1rpx solid var(--border);
+}
+
+.tabs {
+  display: inline-flex;
+  padding: 0 16rpx;
+}
+
+.tab-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 24rpx 28rpx;
+  position: relative;
+}
+
+.tab-text {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+}
+
+.tab-active .tab-text {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.tab-active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 4rpx;
+  border-radius: 2rpx;
+  background-color: var(--brand);
+}
+
+/* Order Card */
+.order-card {
+  margin-top: 16rpx;
+  padding: 24rpx;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid var(--border);
+}
+
+.order-no {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+}
+
+.order-status {
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.status-pending {
+  color: var(--warning);
+}
+
+.status-shipping {
+  color: var(--brand);
+}
+
+.status-receive {
+  color: var(--brand);
+}
+
+.status-done {
+  color: var(--success);
+}
+
+/* Order Products */
+.order-products {
+  padding: 16rpx 0;
+}
+
+.order-product-item {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.order-product-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 10rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+  background-color: #f8f8f8;
+}
+
+.order-product-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.order-product-name {
+  font-size: 26rpx;
+  color: var(--text-primary);
+  display: block;
+}
+
+.order-product-spec {
+  font-size: 22rpx;
+  color: var(--text-tertiary);
+  margin-top: 4rpx;
+  display: block;
+}
+
+.order-product-right {
+  text-align: right;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.order-product-price {
+  font-size: 26rpx;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.order-product-qty {
+  font-size: 22rpx;
+  color: var(--text-tertiary);
+}
+
+/* Order Footer */
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20rpx;
+  border-top: 1rpx solid var(--border);
+}
+
+.order-footer-left {
+  display: flex;
+  align-items: baseline;
+}
+
+.order-total-count {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+  margin-right: 16rpx;
+}
+
+.order-total-label {
+  font-size: 24rpx;
+  color: var(--text-primary);
+}
+
+.order-total-price {
+  font-size: 28rpx;
+}
+
+.order-footer-right {
+  display: flex;
+  gap: 16rpx;
+}
+
+.btn-sm {
+  width: auto;
+  min-width: 140rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  padding: 0 24rpx;
+  font-size: 24rpx;
+  border-radius: 28rpx;
+  text-align: center;
+}
+
+.btn-sm::after {
+  border: none;
+}

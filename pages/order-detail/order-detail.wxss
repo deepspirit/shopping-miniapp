@@ -1,0 +1,212 @@
+/* Status Card */
+.status-card {
+  margin-top: 16rpx;
+  padding: 28rpx 24rpx;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #ffffff;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.badge-shipping {
+  background-color: var(--brand);
+}
+
+.badge-pending {
+  background-color: var(--warning);
+}
+
+.badge-ship {
+  background-color: var(--brand);
+}
+
+.badge-done {
+  background-color: var(--success);
+}
+
+.status-desc-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.status-desc {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.status-estimate {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+  margin-top: 4rpx;
+}
+
+/* Logistics Card */
+.logistics-card { background: #fff; margin: 16rpx 24rpx; border-radius: 16rpx; padding: 24rpx; }
+.logistics-header { display: flex; justify-content: space-between; margin-bottom: 24rpx; }
+.logistics-title { font-size: 28rpx; font-weight: 600; color: var(--text-primary); }
+.logistics-company { font-size: 24rpx; color: var(--text-tertiary); }
+
+.timeline { padding-left: 16rpx; border-left: 2rpx solid #EEEEEE; margin-left: 11rpx; }
+.timeline-node { position: relative; padding: 0 0 32rpx 32rpx; }
+.timeline-node:last-child { padding-bottom: 0; }
+.timeline-dot { position: absolute; left: -39rpx; top: 6rpx; width: 16rpx; height: 16rpx; border-radius: 50%; background: #CCCCCC; border: 4rpx solid #fff; }
+.timeline-dot.active { background: var(--brand); width: 20rpx; height: 20rpx; left: -41rpx; top: 4rpx; }
+.timeline-time { font-size: 22rpx; color: var(--text-tertiary); display: block; }
+.timeline-desc { font-size: 26rpx; color: var(--text-secondary); margin-top: 4rpx; line-height: 1.4; display: block; }
+.timeline-node.active .timeline-time, .timeline-node.active .timeline-desc { color: var(--text-primary); font-weight: 500; }
+
+/* Address Card */
+.address-card {
+  padding: 24rpx;
+}
+
+.address-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.address-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-right: 20rpx;
+}
+
+.address-phone {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+}
+
+.address-detail {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Items Card */
+.items-card {
+  padding: 16rpx 24rpx;
+}
+
+.order-product-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.order-product-img {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  background-color: #f8f8f8;
+}
+
+.order-product-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.order-product-name {
+  font-size: 26rpx;
+  color: var(--text-primary);
+  display: block;
+  line-height: 1.4;
+}
+
+.order-product-spec {
+  font-size: 22rpx;
+  color: var(--text-tertiary);
+  margin-top: 8rpx;
+  display: block;
+}
+
+.order-product-right {
+  text-align: right;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.order-product-price {
+  font-size: 28rpx;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.order-product-qty {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+}
+
+/* Info Card */
+.info-card {
+  padding: 24rpx;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: var(--text-tertiary);
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: var(--text-primary);
+}
+
+.info-total-row {
+  padding-top: 16rpx;
+}
+
+.info-total-price {
+  font-size: 32rpx;
+}
+
+/* Bottom Buttons */
+.bottom-btn-row {
+  display: flex;
+  gap: 24rpx;
+  justify-content: flex-end;
+}
+
+.bottom-btn {
+  width: auto;
+  min-width: 200rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  padding: 0 36rpx;
+  font-size: 26rpx;
+  border-radius: 36rpx;
+  text-align: center;
+}
+
+.bottom-btn::after {
+  border: none;
+}
+
+.safe-bottom {
+  box-sizing: border-box;
+}
+
+.bottom-spacer {
+  height: 140rpx;
+}

@@ -1,0 +1,82 @@
+<view class="search-page">
+  <!-- Search Bar -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <text class="search-icon">&#x1F50D;</text>
+      <input
+        value="{{keyword}}"
+        placeholder="搜索商品"
+        placeholder-style="color:#cccccc;font-size:26rpx"
+        bindinput="onInput"
+        bindconfirm="onSearch"
+        confirm-type="search"
+      />
+      <text
+        wx:if="{{keyword}}"
+        class="search-clear"
+        bindtap="onClear"
+      >&#x2715;</text>
+    </view>
+    <button class="search-btn" bindtap="onSearch">搜索</button>
+  </view>
+
+  <!-- Filter / Sort Tabs -->
+  <view class="filter-tabs">
+    <button
+      class="filter-tab {{sortType === 'comprehensive' ? 'active' : ''}}"
+      data-type="comprehensive"
+      bindtap="onSortTap"
+    >综合</button>
+    <button
+      class="filter-tab {{sortType === 'sales' ? 'active' : ''}}"
+      data-type="sales"
+      bindtap="onSortTap"
+    >销量</button>
+    <button
+      class="filter-tab {{sortType === 'price' ? 'active' : ''}}"
+      data-type="price"
+      bindtap="onSortTap"
+    >价格</button>
+    <button
+      class="filter-tab"
+      data-type="filter"
+      bindtap="onSortTap"
+    >筛选</button>
+  </view>
+
+  <!-- Result Count -->
+  <view wx:if="{{totalCount > 0}}" class="result-count">
+    <text>已为您找到 {{totalCount}} 件商品</text>
+  </view>
+
+  <!-- Product List -->
+  <view wx:if="{{products.length > 0}}" class="product-list">
+    <view
+      class="product-item"
+      wx:for="{{products}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onProductTap"
+    >
+      <image src="{{item.image}}" mode="aspectFill" />
+      <view class="product-info">
+        <text class="product-name">{{item.name}}</text>
+        <view class="product-price-row">
+          <text class="product-price"><text class="symbol">¥</text>{{item.price}}</text>
+          <text class="product-original-price">¥{{item.originalPrice}}</text>
+        </view>
+        <text class="product-sales">已售 {{item.sales}} 件</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Empty State -->
+  <view wx:if="{{keyword && products.length === 0}}" class="search-empty">
+    <text>未找到相关商品</text>
+  </view>
+
+  <!-- No keyword -->
+  <view wx:if="{{!keyword}}" class="search-empty">
+    <text>请输入搜索关键词</text>
+  </view>
+</view>

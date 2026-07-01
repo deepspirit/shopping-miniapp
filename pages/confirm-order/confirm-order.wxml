@@ -1,0 +1,88 @@
+<view class="container">
+  <!-- Address Card -->
+  <view class="card address-card" bindtap="onSelectAddress">
+    <view class="flex-row">
+      <view class="address-icon">
+        <view class="icon-location"></view>
+      </view>
+      <view class="flex-1 address-info">
+        <view class="address-name-row">
+          <text class="address-name">{{address.name}}</text>
+          <text class="address-phone">{{maskedPhone}}</text>
+        </view>
+        <text class="address-detail">{{address.province}}{{address.city}}{{address.district}}{{address.detail}}</text>
+      </view>
+      <view class="arrow-icon">
+        <text class="arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Product List -->
+  <view class="card product-card">
+    <view class="product-item" wx:for="{{orderItems}}" wx:key="productId">
+      <image class="product-img" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="flex-1 product-info">
+        <text class="product-name ellipsis-2">{{item.name}}</text>
+        <text class="product-spec">{{item.spec}}</text>
+      </view>
+      <view class="product-right">
+        <text class="product-price price">¥{{item.price}}</text>
+        <text class="product-quantity">x{{item.quantity}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Delivery Section -->
+  <view class="card delivery-card">
+    <view class="flex-between">
+      <text class="delivery-label">配送方式</text>
+      <text class="delivery-value">快递 免运费</text>
+    </view>
+  </view>
+
+  <!-- Payment Section -->
+  <view class="card payment-card">
+    <view class="section-title">支付方式</view>
+    <view class="payment-option" wx:for="{{payMethods}}" wx:key="value" bindtap="selectPayMethod" data-value="{{item.value}}">
+      <view class="flex-row">
+        <view class="pay-icon {{item.icon}}"></view>
+        <text class="pay-name">{{item.label}}</text>
+      </view>
+      <view class="radio {{selectedPayMethod === item.value ? 'radio-checked' : ''}}">
+        <view class="radio-inner"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Order Summary -->
+  <view class="card summary-card">
+    <view class="summary-row">
+      <text class="summary-label">商品总额</text>
+      <text class="summary-value">¥{{goodsTotal}}</text>
+    </view>
+    <view class="summary-row">
+      <text class="summary-label">运费</text>
+      <text class="summary-value">¥{{freight}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="summary-row summary-total">
+      <text class="summary-label">实付</text>
+      <text class="summary-total-price price">¥{{totalPrice}}</text>
+    </view>
+  </view>
+
+  <!-- Fixed Bottom -->
+  <view class="fixed-bottom safe-bottom">
+    <view class="flex-between bottom-bar">
+      <view class="bottom-total">
+        <text class="bottom-total-label">合计 </text>
+        <text class="bottom-total-price price">¥{{totalPrice}}</text>
+      </view>
+      <view class="btn-primary submit-btn" bindtap="onSubmit">提交订单</view>
+    </view>
+  </view>
+
+  <!-- Spacer for fixed bottom -->
+  <view class="bottom-spacer"></view>
+</view>

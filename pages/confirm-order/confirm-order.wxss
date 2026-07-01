@@ -1,0 +1,303 @@
+/* Address Card */
+.address-card {
+  margin-top: 16rpx;
+  padding: 28rpx 24rpx;
+}
+
+.address-icon {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+}
+
+.icon-location {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  background-color: var(--brand);
+  position: relative;
+}
+
+.icon-location::after {
+  content: '';
+  position: absolute;
+  bottom: -8rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background-color: rgba(228, 57, 60, 0.2);
+}
+
+.address-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.address-name-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.address-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-right: 20rpx;
+}
+
+.address-phone {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+}
+
+.address-detail {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-all;
+}
+
+.arrow-icon {
+  margin-left: 16rpx;
+  display: flex;
+  align-items: center;
+}
+
+.arrow {
+  color: var(--text-placeholder);
+  font-size: 28rpx;
+}
+
+/* Product Card */
+.product-card {
+  padding: 16rpx 24rpx;
+}
+
+.product-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.product-item + .product-item {
+  border-top: 1rpx solid var(--border);
+}
+
+.product-img {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  background-color: #f8f8f8;
+}
+
+.product-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.product-name {
+  font-size: 26rpx;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.product-spec {
+  font-size: 22rpx;
+  color: var(--text-tertiary);
+  margin-top: 8rpx;
+  display: block;
+}
+
+.product-right {
+  text-align: right;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.product-price {
+  font-size: 28rpx;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.product-quantity {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+}
+
+/* Delivery Card */
+.delivery-card {
+  padding: 28rpx 24rpx;
+}
+
+.delivery-label {
+  font-size: 28rpx;
+  color: var(--text-primary);
+}
+
+.delivery-value {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+}
+
+/* Payment Section */
+.payment-card {
+  padding: 24rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16rpx;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+}
+
+.payment-option + .payment-option {
+  border-top: 1rpx solid var(--border);
+}
+
+.pay-icon {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 8rpx;
+  margin-right: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #fff;
+}
+
+.pay-icon.wechat {
+  background-color: #07C160;
+}
+
+.pay-icon.alipay {
+  background-color: #1677FF;
+}
+
+.pay-icon.bank {
+  background-color: #FF6B00;
+}
+
+.pay-name {
+  font-size: 28rpx;
+  color: var(--text-primary);
+}
+
+/* Radio */
+.radio {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 2rpx solid #CCCCCC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radio-checked {
+  border-color: var(--brand);
+  background-color: var(--brand);
+}
+
+.radio-inner {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background-color: #fff;
+  opacity: 0;
+}
+
+.radio-checked .radio-inner {
+  opacity: 1;
+}
+
+/* Summary Card */
+.summary-card {
+  padding: 24rpx;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.summary-row:last-child {
+  margin-bottom: 0;
+}
+
+.summary-label {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+}
+
+.summary-value {
+  font-size: 26rpx;
+  color: var(--text-primary);
+}
+
+.summary-total {
+  padding-top: 16rpx;
+}
+
+.summary-total-price {
+  font-size: 32rpx;
+}
+
+/* Fixed Bottom */
+.bottom-bar {
+  height: 96rpx;
+}
+
+.bottom-total {
+  display: flex;
+  align-items: baseline;
+}
+
+.bottom-total-label {
+  font-size: 28rpx;
+  color: var(--text-primary);
+}
+
+.bottom-total-price {
+  font-size: 36rpx;
+}
+
+.submit-btn {
+  width: 240rpx;
+  height: 76rpx;
+  line-height: 76rpx;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+}
+
+/* Spacer */
+.bottom-spacer {
+  height: 140rpx;
+}
+
+.safe-bottom {
+  box-sizing: border-box;
+}

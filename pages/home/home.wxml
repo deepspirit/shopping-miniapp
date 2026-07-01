@@ -1,0 +1,75 @@
+<!-- Home Page -->
+<view class="page">
+  <!-- Search Bar -->
+  <view class="search-bar" bindtap="onSearch">
+    <view class="search-input">
+      <image class="search-icon" src="/static/icons/search.png" mode="aspectFit"></image>
+      <text class="placeholder">搜索商品/品牌</text>
+    </view>
+  </view>
+
+  <!-- Banner Swiper -->
+  <view class="banner-section">
+    <swiper autoplay="true" circular="true" interval="3000" duration="500">
+      <swiper-item>
+        <view class="banner-item banner-1">
+          <text>新品首发 限时特惠</text>
+        </view>
+      </swiper-item>
+      <swiper-item>
+        <view class="banner-item banner-2">
+          <text>品牌日 全场低至5折</text>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- Category Grid -->
+  <view class="category-section">
+    <view class="category-grid">
+      <view class="category-item" wx:for="{{categories}}" wx:key="id" data-id="{{item.id}}" bindtap="onCategoryTap">
+        <view class="category-icon">
+          <text>{{item.icon}}</text>
+        </view>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Flash Sale Entry -->
+  <view class="flash-entry">
+    <view>
+      <view class="flash-title">限时秒杀</view>
+      <view class="flash-countdown">
+        <text>距结束</text>
+        <text class="countdown-num">{{countdown.hours}}</text>
+        <text class="countdown-sep">:</text>
+        <text class="countdown-num">{{countdown.minutes}}</text>
+        <text class="countdown-sep">:</text>
+        <text class="countdown-num">{{countdown.seconds}}</text>
+      </view>
+    </view>
+    <view class="view-all" bindtap="onFlashSale">查看全部 ></view>
+  </view>
+
+  <!-- Hot Products -->
+  <view class="section-title">
+    <view class="title-bar"></view>
+    <text class="title-text">热门推荐</text>
+  </view>
+
+  <!-- Product Grid -->
+  <view class="product-grid">
+    <view class="product-card" wx:for="{{products}}" wx:key="id" data-id="{{item.id}}" bindtap="onProductTap">
+      <image class="product-image" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="product-info">
+        <text class="product-name">{{item.name}}</text>
+        <view class="product-price-row">
+          <text style="color: var(--brand); font-size: 32rpx; font-weight: 700;">¥{{item.price}}</text>
+          <text style="font-size: 22rpx; color: var(--text-tertiary); text-decoration: line-through; margin-left: 12rpx;">¥{{item.originalPrice}}</text>
+        </view>
+        <text class="product-sales">已售{{item.sales}}件</text>
+      </view>
+    </view>
+  </view>
+</view>

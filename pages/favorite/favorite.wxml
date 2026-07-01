@@ -1,0 +1,33 @@
+<!-- Count header -->
+<view class="fav-header">
+  <text>共收藏 {{totalCount}} 件商品</text>
+</view>
+
+<!-- Favorite list -->
+<block wx:if="{{favorites.length > 0}}">
+  <view wx:for="{{favorites}}" wx:key="productId" class="fav-item">
+    <!-- Product image -->
+    <image class="fav-image" src="{{item.image}}" mode="aspectFill"
+      bindtap="onProductTap" data-id="{{item.productId}}"
+    />
+    <!-- Product info -->
+    <view class="fav-info" bindtap="onProductTap" data-id="{{item.productId}}">
+      <text class="fav-name">{{item.name}}</text>
+      <view class="fav-price-row">
+        <text class="fav-price">¥{{item.price}}</text>
+        <text class="fav-original-price">¥{{item.originalPrice}}</text>
+      </view>
+    </view>
+    <!-- Actions -->
+    <view class="fav-actions">
+      <text class="fav-heart" catchtap="onRemoveFav" data-index="{{index}}">❤</text>
+      <button class="fav-cart-btn" catchtap="onAddToCart" data-index="{{index}}">加入购物车</button>
+    </view>
+  </view>
+</block>
+
+<!-- Empty state -->
+<view wx:else class="empty-state">
+  <text class="empty-icon">💝</text>
+  <text class="empty-text">暂无收藏商品</text>
+</view>

@@ -1,0 +1,118 @@
+<view class="detail-page">
+  <!-- Product Image Swiper -->
+  <swiper
+    class="product-swiper"
+    indicator-dots="{{true}}"
+    indicator-color="rgba(0,0,0,0.3)"
+    indicator-active-color="#E4393C"
+    circular="{{true}}"
+    autoplay="{{true}}"
+    interval="4000"
+    duration="500"
+  >
+    <swiper-item>
+      <image src="{{product.image}}" mode="aspectFill" />
+    </swiper-item>
+    <swiper-item>
+      <image src="{{product.image}}" mode="aspectFill" />
+    </swiper-item>
+  </swiper>
+
+  <!-- Price Section -->
+  <view class="price-section">
+    <view class="price-row">
+      <text class="current-price"><text class="symbol">¥</text>{{product.price}}</text>
+      <text class="original-price">¥{{product.originalPrice}}</text>
+    </view>
+    <text class="sales-count">已售 {{product.sales || 0}} 件</text>
+    <view class="tags-row">
+      <text class="detail-tag detail-tag-red">限时秒杀</text>
+      <text
+        class="detail-tag detail-tag-gray"
+        wx:for="{{product.tags}}"
+        wx:key="*this"
+      >{{item}}</text>
+    </view>
+  </view>
+
+  <!-- SKU / Spec Selection -->
+  <view class="spec-section">
+    <view
+      class="spec-row"
+      wx:for="{{selectedSpecs}}"
+      wx:key="name"
+    >
+      <text class="spec-label">{{item.name}}</text>
+      <view class="spec-options">
+        <view
+          class="spec-option {{item.selectedIndex === optIndex ? 'selected' : ''}}"
+          wx:for="{{item.options}}"
+          wx:for-index="optIndex"
+          wx:for-item="option"
+          wx:key="*this"
+          data-spec-index="{{index}}"
+          data-option-index="{{optIndex}}"
+          bindtap="onSpecTap"
+        >
+          <text>{{option}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Selected Summary -->
+    <view class="spec-selected-summary">
+      <text>已选：{{selectedSpecs[0] && selectedSpecs[0].options[selectedSpecs[0].selectedIndex] || ''}} {{selectedSpecs.length > 1 && selectedSpecs[1] ? selectedSpecs[1].options[selectedSpecs[1].selectedIndex] : ''}}</text>
+    </view>
+
+    <!-- Quantity -->
+    <view class="quantity-row">
+      <text class="quantity-label">数量</text>
+      <view class="quantity-control">
+        <button
+          class="quantity-btn {{quantity <= 1 ? 'disabled' : ''}}"
+          bindtap="onQuantityMinus"
+        >-</button>
+        <view class="quantity-value">
+          <text>{{quantity}}</text>
+        </view>
+        <button
+          class="quantity-btn {{quantity >= 99 ? 'disabled' : ''}}"
+          bindtap="onQuantityPlus"
+        >+</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- Product Intro -->
+  <view class="intro-section">
+    <view class="intro-title">商品介绍</view>
+    <view class="intro-placeholder">
+      <text>商品详情图片</text>
+    </view>
+  </view>
+
+  <!-- Fixed Bottom Bar -->
+  <view class="bottom-bar">
+    <view class="bottom-icons">
+      <view class="bottom-icon-item" bindtap="onContact">
+        <view class="icon-circle">
+          <text>&#x1F4AC;</text>
+        </view>
+        <text>客服</text>
+      </view>
+      <view
+        class="bottom-icon-item {{collected ? 'collected' : ''}}"
+        bindtap="onCollect"
+      >
+        <view class="icon-circle">
+          <text>{{collected ? '&#x2764;' : '&#x2661;'}}</text>
+        </view>
+        <text>收藏</text>
+      </view>
+    </view>
+    <view class="bottom-actions">
+      <button class="btn-cart" bindtap="onAddToCart">加入购物车</button>
+      <button class="btn-buy" bindtap="onBuyNow">立即购买</button>
+    </view>
+  </view>
+</view>

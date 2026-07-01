@@ -1,0 +1,37 @@
+<view class="container">
+  <!-- Status Area -->
+  <view class="status-area">
+    <view class="status-icon success-icon">
+      <text class="check-mark">&#x2713;</text>
+    </view>
+    <text class="status-text">{{status === 'success' ? '支付成功' : '支付失败'}}</text>
+    <text class="status-order-no">订单编号: {{orderId}}</text>
+  </view>
+
+  <!-- Order Summary Card -->
+  <view class="card summary-card">
+    <view class="summary-title">订单信息</view>
+    <view class="summary-item" wx:for="{{orderItems}}" wx:key="productId">
+      <image class="summary-img" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="flex-1 summary-info">
+        <text class="summary-name ellipsis">{{item.name}}</text>
+        <text class="summary-spec">{{item.spec}}</text>
+      </view>
+      <view class="summary-right">
+        <text class="summary-price price">¥{{item.price}}</text>
+        <text class="summary-qty">x{{item.quantity}}</text>
+      </view>
+    </view>
+    <view class="divider"></view>
+    <view class="summary-total-row">
+      <text class="summary-total-label">合计</text>
+      <text class="summary-total-price price">¥{{total}}</text>
+    </view>
+  </view>
+
+  <!-- Action Buttons -->
+  <view class="action-area">
+    <view class="btn-outline action-btn" bindtap="onViewOrder">查看订单</view>
+    <view class="btn-primary action-btn" bindtap="onContinueShopping">继续逛逛</view>
+  </view>
+</view>

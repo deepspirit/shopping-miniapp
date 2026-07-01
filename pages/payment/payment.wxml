@@ -1,0 +1,39 @@
+<view class="container">
+  <!-- Payment Amount Card -->
+  <view class="card amount-card">
+    <text class="amount-label">支付金额</text>
+    <view class="amount-row">
+      <text class="amount-symbol">¥</text>
+      <text class="amount-value">{{total}}</text>
+    </view>
+    <text class="order-no">订单编号: {{orderId}}</text>
+  </view>
+
+  <!-- Payment Method List -->
+  <view class="card method-card">
+    <view class="section-title">选择支付方式</view>
+    <view class="method-item" wx:for="{{payMethods}}" wx:key="value" bindtap="selectPayment" data-value="{{item.value}}">
+      <view class="flex-row">
+        <view class="method-icon {{item.icon}}"></view>
+        <text class="method-name">{{item.label}}</text>
+      </view>
+      <view class="radio {{selectedMethod === item.value ? 'radio-checked' : ''}}">
+        <view class="radio-inner"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Security Notice -->
+  <view class="security-notice">
+    <text class="security-icon">&#x1F512;</text>
+    <text class="security-text">安全支付由微信支付提供保障</text>
+  </view>
+
+  <!-- Fixed Bottom -->
+  <view class="fixed-bottom safe-bottom">
+    <view class="confirm-btn btn-primary" bindtap="onConfirmPay">确认支付 ¥{{total}}</view>
+  </view>
+
+  <!-- Spacer for fixed bottom -->
+  <view class="bottom-spacer"></view>
+</view>

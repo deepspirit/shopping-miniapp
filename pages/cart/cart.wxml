@@ -1,0 +1,90 @@
+<!-- pages/cart/cart.wxml -->
+<view class="cart-container">
+
+  <!-- Empty State -->
+  <view class="empty-state" wx:if="{{isEmpty}}">
+    <view class="empty-icon-wrap">
+      <text class="empty-icon-text">🛒</text>
+    </view>
+    <text class="empty-text">购物车空空如也</text>
+    <view class="btn-primary empty-btn" bindtap="onGoHome">去逛逛</view>
+  </view>
+
+  <!-- Cart Content -->
+  <view wx:else>
+
+    <!-- Cart Items -->
+    <view class="card cart-list">
+      <view class="cart-item" wx:for="{{cartItems}}" wx:key="id">
+
+        <!-- Checkbox -->
+        <view class="checkbox-wrap" bindtap="onItemCheck" data-id="{{item.id}}">
+          <view class="custom-checkbox {{item.checked ? 'checked' : ''}}">
+            <text class="checkbox-icon" wx:if="{{item.checked}}">✓</text>
+          </view>
+        </view>
+
+        <!-- Product Info -->
+        <view class="cart-item-content" bindtap="onProductTap" data-productid="{{item.productId}}">
+          <image class="cart-item-image" src="{{item.image}}" mode="aspectFill"></image>
+          <view class="cart-item-info">
+            <text class="cart-item-name ellipsis-2">{{item.name}}</text>
+            <text class="cart-item-spec">{{item.spec}}</text>
+            <view class="cart-item-bottom">
+              <text class="price">¥{{item.price}}</text>
+              <view class="quantity-stepper">
+                <view class="stepper-btn" bindtap="onQuantityChange" data-id="{{item.id}}" data-type="minus">-</view>
+                <text class="stepper-num">{{item.quantity}}</text>
+                <view class="stepper-btn" bindtap="onQuantityChange" data-id="{{item.id}}" data-type="plus">+</view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- Subtotal -->
+        <view class="cart-item-subtotal">
+          <text class="price">¥{{item.price * item.quantity}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Recommend Section -->
+    <view class="recommend-section">
+      <view class="recommend-title">
+        <text class="recommend-label">推荐搭配</text>
+        <view class="recommend-line"></view>
+      </view>
+      <scroll-view class="recommend-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="recommend-list">
+          <view class="recommend-card" wx:for="{{[1,2]}}" wx:key="*this" bindtap="onProductTap" data-productid="{{item + 3}}">
+            <image class="recommend-image" src="/static/product-{{item + 3}}.jpg" mode="aspectFill"></image>
+            <text class="recommend-name ellipsis">搭配好物{{item}}</text>
+            <text class="recommend-price price">¥{{item === 1 ? 329 : 89}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- Spacer for bottom bar -->
+    <view class="bottom-spacer"></view>
+
+  </view>
+
+  <!-- Fixed Bottom Bar -->
+  <view class="fixed-bottom cart-bottom-bar" wx:if="{{!isEmpty}}">
+    <view class="bottom-left" bindtap="onAllCheck">
+      <view class="custom-checkbox {{allChecked ? 'checked' : ''}}">
+        <text class="checkbox-icon" wx:if="{{allChecked}}">✓</text>
+      </view>
+      <text class="select-all-text">全选</text>
+    </view>
+    <view class="bottom-center">
+      <text class="bottom-info">已选{{totalCount}}件 | 合计: </text>
+      <text class="price bottom-total">¥{{totalPrice}}</text>
+    </view>
+    <view class="checkout-btn" bindtap="onCheckout">
+      <text class="checkout-text">结算({{totalCount}})</text>
+    </view>
+  </view>
+
+</view>

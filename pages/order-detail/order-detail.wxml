@@ -1,0 +1,91 @@
+<view class="container">
+  <!-- Status Header Card -->
+  <view class="card status-card">
+    <view class="flex-row">
+      <view class="status-badge {{order.statusText === '待收货' ? 'badge-shipping' : order.statusText === '待付款' ? 'badge-pending' : order.statusText === '待发货' ? 'badge-ship' : 'badge-done'}}">{{order.statusText === '待收货' ? '运输中' : order.statusText}}</view>
+      <view class="flex-1 status-desc-area">
+        <text class="status-desc">{{order.statusText === '待收货' ? '包裹正在派送中' : order.statusText === '待付款' ? '等待您付款' : order.statusText === '待发货' ? '商家正在准备发货' : '订单已完成'}}</text>
+        <text class="status-estimate" wx:if="{{order.statusText === '待收货'}}">预计明天送达</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Logistics Tracking Card -->
+  <view class="card logistics-card" wx:if="{{order.logistics && order.logistics.timeline.length > 0}}">
+    <view class="logistics-header">
+      <text class="logistics-title">物流信息</text>
+      <text class="logistics-company">{{order.logistics.company}} {{order.logistics.trackingNo}}</text>
+    </view>
+    <view class="timeline">
+      <view class="timeline-node {{index === 0 ? 'active' : ''}}" wx:for="{{order.logistics.timeline}}" wx:key="time">
+        <view class="timeline-dot {{index === 0 ? 'active' : ''}}"></view>
+        <text class="timeline-time">{{item.time}}</text>
+        <text class="timeline-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Shipping Address Card -->
+  <view class="card address-card">
+    <view class="address-row">
+      <text class="address-name">{{address.name}}</text>
+      <text class="address-phone">{{maskedPhone}}</text>
+    </view>
+    <text class="address-detail">{{address.province}}{{address.city}}{{address.district}}{{address.detail}}</text>
+  </view>
+
+  <!-- Order Items Card -->
+  <view class="card items-card">
+    <view class="order-product-item" wx:for="{{order.items}}" wx:key="productId">
+      <image class="order-product-img" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="flex-1 order-product-info">
+        <text class="order-product-name ellipsis-2">{{item.name}}</text>
+        <text class="order-product-spec">{{item.spec}}</text>
+      </view>
+      <view class="order-product-right">
+        <text class="order-product-price price">¥{{item.price}}</text>
+        <text class="order-product-qty">x{{item.quantity}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Order Info Section -->
+  <view class="card info-card">
+    <view class="info-row">
+      <text class="info-label">订单编号</text>
+      <text class="info-value">{{order.id}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">下单时间</text>
+      <text class="info-value">{{order.createTime}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">支付方式</text>
+      <text class="info-value">{{order.payMethod || '未支付'}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="info-row">
+      <text class="info-label">商品总额</text>
+      <text class="info-value">¥{{order.totalPrice}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">运费</text>
+      <text class="info-value">¥{{order.freight}}</text>
+    </view>
+    <view class="info-row info-total-row">
+      <text class="info-label">实付金额</text>
+      <text class="info-total-price price">¥{{order.totalPrice}}</text>
+    </view>
+  </view>
+
+  <!-- Bottom Buttons -->
+  <view class="fixed-bottom safe-bottom" wx:if="{{order.statusText === '待收货' || order.statusText === '已完成'}}">
+    <view class="bottom-btn-row">
+      <view class="btn-outline bottom-btn" bindtap="onReorder">再来一单</view>
+      <view class="btn-primary bottom-btn" wx:if="{{order.statusText === '待收货'}}" bindtap="onConfirmReceipt">确认收货</view>
+    </view>
+  </view>
+
+  <!-- Spacer -->
+  <view class="bottom-spacer" wx:if="{{order.statusText === '待收货' || order.statusText === '已完成'}}"></view>
+</view>

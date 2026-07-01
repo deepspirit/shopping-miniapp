@@ -1,0 +1,136 @@
+/* Status Area */
+.status-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 0 48rpx;
+}
+
+.status-icon {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32rpx;
+}
+
+.success-icon {
+  background-color: var(--success);
+}
+
+.check-mark {
+  font-size: 60rpx;
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.status-text {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16rpx;
+}
+
+.status-order-no {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+}
+
+/* Summary Card */
+.summary-card {
+  padding: 24rpx;
+  margin-top: 16rpx;
+}
+
+.summary-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 20rpx;
+}
+
+.summary-item {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.summary-img {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 10rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+  background-color: #f8f8f8;
+}
+
+.summary-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.summary-name {
+  font-size: 26rpx;
+  color: var(--text-primary);
+  display: block;
+}
+
+.summary-spec {
+  font-size: 22rpx;
+  color: var(--text-tertiary);
+  margin-top: 4rpx;
+  display: block;
+}
+
+.summary-right {
+  text-align: right;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.summary-price {
+  font-size: 26rpx;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.summary-qty {
+  font-size: 22rpx;
+  color: var(--text-tertiary);
+}
+
+.summary-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16rpx;
+}
+
+.summary-total-label {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.summary-total-price {
+  font-size: 32rpx;
+}
+
+/* Action Area */
+.action-area {
+  display: flex;
+  padding: 48rpx 48rpx 0;
+  gap: 24rpx;
+}
+
+.action-btn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+  text-align: center;
+}
